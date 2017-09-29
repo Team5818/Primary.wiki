@@ -13,4 +13,15 @@ Talons or motor controllers are used to convert a weak signal that indicates the
 A PID loop is used to control the various mechanisms on the robot in a smoother way. It prevents overshoot (going too far past your target) and undershoot (falling short of your target). It consists of three terms, the Proportional, Integral, and Derivative. Read more on [Wikipedia](https://en.wikipedia.org/wiki/PID_controller).
 
 ### roboRIO
-The roboRIO is the brains of the robot. It runs the primary robot code and sends signals to the motor controllers.
+The roboRIO is the brains of the robot. It runs the primary robot code and sends signals to the motor controller.
+
+### Motion Profile
+A way of controlling the motion of a part taking into account time and power needed for acceleration, deceleration and
+cruise.
+![motion profile](http://www.ni.com/cms/images/devzone/tut/a/ce36be30697.gif) 
+
+### Motion Magic
+A way of automagically generating and using motion profiles on the Talon SRX.
+
+### Vision / Computer Vision
+Using a camera on the robot to track game objects.
