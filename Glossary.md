@@ -25,3 +25,6 @@ A way of automagically generating and using motion profiles on the Talon SRX.
 
 ### Vision / Computer Vision
 Using a camera on the robot to track game objects.
+
+### Gyro
+A sensor that tells the current angle of the robot.
