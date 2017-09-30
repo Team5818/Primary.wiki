@@ -1,4 +1,5 @@
 A nice succinct explanation of most robotics related terms.
+----------
  
 ### Autonomous / Auto
 The portion of the match where no external input to the robot is allowed. It must use only sensors like encoders, gyro, and camera to navigate the field. Usually 15 seconds long.
@@ -11,7 +12,11 @@ The interface that we use to communicate with the motor controllers and pneumati
 Only using encoder/gyro feedback to make the robot follow a path. Basically, not using vision in auto. Requires precise alignment and measurements to get right.
 
 ### Drive Train
-The term used for the motors and wheels that move the robot. Usually there are two sides to this, on the left and right.
+The term used for the motors and wheels that move the robot. 
+#### Types
+* Tank: Simplest drivetrain style. One row of wheels on each side, geared together. Turns by spinning the sides opposite directions. Can have [Omni wheels](https://www.vexrobotics.com/media/catalog/product/cache/1/image/9df78eab33525d08d6e5fb8d27136e95/2/1/217-2585.jpg) to make turning easier. Pros: simple, robust, easy to control, max pushing power, fastest straight line speed. Cons: Lower maneuverability, can be pinned if caught sideways, can only use 2 sides of robot effectively for mechanisms.
+* Mecanum: uses 4 independently driven wheels with angled rollers to achieve omnidirectional motion. Pros: Maneuverable, relatively simple. Cons: hard to control, easy to push, slow, wastes power, requires 4 gearboxes instead of two.
+* Swerve: Uses 4 (or 3 or n) independently rotating wheel modules for fully omnidirectional motion. Pros: ultimate maneuverability, fast, really cool. Cons: very complex and expensive, requires 8 motors, higher risk of failure.
 
 ### Encoder
 An encoder keeps track of how many times a motor has gone around, and sends that information back to the roboRIO. It can be used to accurately drive to exact distances and at exact speeds.
