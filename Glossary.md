@@ -15,7 +15,7 @@ Only using encoder/gyro feedback to make the robot follow a path. Basically, not
 The term used for the motors and wheels that move the robot. 
 #### Types
 * Tank: Simplest drivetrain style. One row of wheels on each side, geared together. Turns by spinning the sides opposite directions. Can have [Omni wheels](https://www.vexrobotics.com/media/catalog/product/cache/1/image/9df78eab33525d08d6e5fb8d27136e95/2/1/217-2585.jpg) to make turning easier. Pros: simple, robust, easy to control, max pushing power, fastest straight line speed. Cons: Lower maneuverability, can be pinned if caught sideways, can only use 2 sides of robot effectively for mechanisms.
-* Mecanum: uses 4 independently driven wheels with angled rollers to achieve omnidirectional motion. Pros: Maneuverable, relatively simple. Cons: hard to control, easy to push, slow, wastes power, requires 4 gearboxes instead of two.
+* Mecanum: uses 4 independently driven [wheels](https://www.vexrobotics.com/media/catalog/product/cache/1/image/9df78eab33525d08d6e5fb8d27136e95/2/1/217-2586.jpg) with angled rollers to achieve omnidirectional motion. Pros: Maneuverable, relatively simple. Cons: hard to control, easy to push, slow, wastes power, requires 4 gearboxes instead of two.
 * Swerve: Uses 4 (or 3 or n) independently rotating wheel modules for fully omnidirectional motion. Pros: ultimate maneuverability, fast, really cool. Cons: very complex and expensive, requires 8 motors, higher risk of failure.
 
 ### Encoder
