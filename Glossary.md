@@ -38,6 +38,7 @@ A way of controlling the motion of a part taking into account time and power nee
 
 ### PID Loop/Controller
 A PID loop is used to control the various mechanisms on the robot in a smoother way. It prevents overshoot (going too far past your target) and undershoot (falling short of your target). It consists of three terms, the Proportional, Integral, and Derivative. Read more on [Wikipedia](https://en.wikipedia.org/wiki/PID_controller).
+![pid](https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/PID_en.svg/971px-PID_en.svg.png)
 
 ### Pneumatics control module / PCM
 Controls all the pneumatics on the robot by switching solenoids on and off.
@@ -57,9 +58,11 @@ The roboRIO is the brains of the robot. It runs the primary robot code and sends
 
 ### Solenoid
 An electronic valve that is switched on and off by the PCM to operate pneumatic cylinders on the robot.
+![solenoid](https://cdn3.volusion.com/vyfsn.knvgw/v/vspfiles/photos/am-2343-2.jpg?1442240393)
 
 ### Teleoperated / Teleop
 The portion of the match where drivers are allowed to use joysticks to control the robot. Usually 2:15.
 
 ### Vision / Computer Vision
 Using a camera on the robot to track game objects.
+![vision](https://files.slack.com/files-pri/T21E0CFS9-F41A72W58/img_0055.jpg)
