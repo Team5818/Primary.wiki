@@ -65,4 +65,4 @@ The portion of the match where drivers are allowed to use joysticks to control t
 
 ### Vision / Computer Vision
 Using a camera on the robot to track game objects.
-![vision](https://files.slack.com/files-pri/T21E0CFS9-F41A72W58/img_0055.jpg)
+![vision](https://i.imgur.com/3mB2mzR.jpg)
