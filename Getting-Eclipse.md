@@ -1,7 +1,7 @@
 Eclipse is the IDE we use to develop our code.
 
 ### Downloading
-The current download page for Eclipse is here: https://www.eclipse.org/downloads/packages/eclipse-ide-java-developers/oxygenr
+The current download page for Eclipse is here: https://www.eclipse.org/downloads/packages/
 
 Choose the one appropriate for you computer. If you don't know what "32-bit" or "64-bit" means, you should choose the 64-bit option.
 
