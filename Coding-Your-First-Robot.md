@@ -1,0 +1,238 @@
+Coding Your First Robot
+=======================
+
+>This tutorial assumes you've already installed and setup the [FRCGrantle-example](https://github.com/Team5818/FRCGrantle-example) project.
+
+Creating a robot using FRCGrantle is fairly easy. Try to write as much of the
+code as you can on your own, rather than copy and paste, even if you're just
+retyping it.
+
+You should also take a look at the robot code from last year's preseason,
+available here: [PS2017KB-Red]. The layout of the
+code is very similar.
+
+Our end goal is to create a robot that moves forward when a button is pressed
+on a joystick. This is a pretty simple task, but it will cover most of the
+basic concepts we use.
+
+In the code samples below, do **_not_** copy any line starting with `//`.
+These are called "comments", and do not affect the code itself. They are
+used to document the code, or in this case, indicate that some snippets
+of code are not full classes: `// ...`.
+
+If at any point you have questions or need help, ask in `#sw_general` on
+Slack!
+
+## Creating the Robot Class
+
+The `Robot` class is the entry point for everything that will be done.
+It must be placed in a specific location to be created & called by WPIlib,
+`src/org/rivierarobotics/robot/Robot.java`. To create this in Eclipse, click
+on the `src` folder on the left pane, then click the `New Java Class` button:
+
+![New Java Class]
+
+ and enter in the `Package`, `Name`, and `Superclass` shown here:
+ 
+![Create Robot Eclipse]
+
+Don't worry about the other fields.
+
+After this, you should have a new file called `Robot.java` in your
+`Package Explorer`:
+
+![Robot.java Package Explorer]
+
+Congratulations! You've created the first class required to run a WPIlib robot.
+
+The file should have text very similar to this inside (if it doesn't, check
+that you did all the steps correctly):
+
+```java
+package org.rivierarobotics.robot;
+
+import edu.wpi.first.wpilibj.IterativeRobot;
+
+
+public class Robot extends IterativeRobot {
+
+}
+```
+
+## Creating the DriveTrain and DriveSide Classes
+
+Following the steps above, create two more classes called `DriveTrain`
+and `DriveSide`. Do not change the `Superclass` as above, we want to
+leave it as `java.lang.Object`.
+
+You should have two new files, `DriveTrain.java` and `DriveSide.java` with
+content similar to this:
+
+```java
+package org.rivierarobotics.robot;
+
+public class DriveXXXXX {
+
+}
+```
+
+These two classes will hide the fact that we have 2 sets of 2 motors.
+If we were to ever change the robot to use 3 motors, or have a triangular
+base instead of a square, we want to avoid making any changes elsewhere.
+The only changes that would be made are to these classes, and `Robot`
+would remain the same.
+
+To actually implement these classes, take a look at how the [preseason
+code][PS/DriveTrain.java] does it. There is a `left` and `right` `DriveSide`
+in the `DriveTrain` class. The constructor (`public DriveTrain() { ... }`)
+creates the two `DriveSide`s. `setPower() { ... }` simply passes each power
+to the left and right sides. Don't worry about writing `getPositionInches`
+or `setArcade`, we only need `setPower` for now.
+
+`DriveSide` can be done like the [preseason code][PS/DriveSide.java] but
+without the encoder class. Try something like this:
+
+```java
+// DriveSide { ...
+
+    private WPI_TalonSRX motor1;
+    private WPI_TalonSRX motor2;
+    
+    public DriveSide(boolean isLeft) {
+        if(isLeft) {
+            motor1 = new WPI_TalonSRX(1);
+            motor2 = new WPI_TalonSRX(2);
+        } else {
+            motor1 = new WPI_TalonSRX(3);
+            motor2 = new WPI_TalonSRX(4);
+            motor1.setInverted(true);
+            motor2.setInverted(true); 
+        }
+    } 
+    
+    public void setPower(double pow) {
+        motor1.set(pow);
+        motor2.set(pow);
+    }
+
+// ... }
+```
+
+>Note: In 2018/2019 `CANTalon` has been changed to `WPI_TalonSRX`. This is
+>why the code here uses it, while the preseason code does not.
+
+Make sure you have no red underlines in your code, which indicates that
+you wrote something incorrectly and must fix it. If you don't know what
+is wrong, ask on Slack.
+
+## Preparing Everything in Robot
+
+Now that we have the `DriveTrain` class, we can create a new `DriveTrain`
+in `Robot` to actually move the robot. We will add two **fields** to
+`Robot`, inside the existing curly braces (`Robot { ... }`):
+
+```java
+// Robot { ...
+
+private DriveTrain driveTrain;
+private Joystick joystick;
+
+// ... }
+```
+
+These will hold the `joystick` and `driveTrain` after we create them. We
+want to do this when the robot is first started, so we will _override_
+`robotInit()`. We can do this by placing this code after the fields we
+wrote above:
+
+```java
+// Robot { ...
+
+    @Override
+    public void robotInit() {
+    }
+
+// ... }
+```
+
+The `@Override` indicates that we intend to override something from
+`IterativeRobot`, our superclass. This makes it so we can run code when the
+robot starts.
+
+We want to create our joystick and drive train here, so we put the following
+code inside `robotInit()`'s curly braces:
+
+```java
+// robotInit() { ...
+
+    driveTrain = new DriveTrain();
+    joystick = new Joystick(0);
+
+// ... }
+```
+
+The `Joystick` class makes the buttons and axes of a physical joystick
+available to our robot. We put a `0` because we want to use the physical 
+joystick available on the Driver Station computer's USB port `0`.
+
+Now that we have everything set up, we can write the code to drive our
+robot.
+
+## Detecting Joystick Input & Moving the Robot
+
+We need to override another method from `IterativeRobot`: `teleopPeriodic()`.
+This method is called repeatedly while the robot is in "teleop" mode. Again,
+we override methods like so:
+
+```java
+// Robot { ...
+
+    @Override
+    public void teleopPeriodic() {
+    }
+
+// ... }
+```
+
+We then put some simple code inside of this method's curly braces to check
+if the button we're using is pressed, and move the robot if so:
+
+```java
+// teleopPeriodic() { ...
+
+    // Check if Button 1 is pressed:
+    if (joystick.getRawButton(1)) {
+        // Set power to the drive train:
+        // `0.2` means 20% power.
+        // `0.0` would mean `0%`, and `1.0` means `100%`.
+        driveTrain.setPower(0.2, 0.2);
+    } else {
+        driveTrain.setPower(0.0, 0.0);
+    }
+
+// ... }
+```
+
+With this short code inserted into `teleopPerodic()`, the robot will now
+move forward while Button 1 is held down on the joystick.
+
+## Notes
+
+Most of the code was provided for this tutorial, but **you should take the
+time to understand what each line does and what each symbol means.** If you
+don't, you're doing busy work! Use the simple code offered here to begin
+thinking about how you might add another button to go backwards, or spin
+around. Come up with your own ideas for what you want the robot to do,
+and try to add them. Ask questions and find the meaning of anything you
+don't understand. These are some qualities that make for excellent
+programmers.
+
+The full code for this small project is available at [ButtonDrive].
+
+[PS2017KB-Red]: https://github.com/Team5818/PS2017KB-Red
+[New Java Class]: https://i.imgur.com/tNZ1Fvm.png
+[Create Robot Eclipse]: https://i.imgur.com/mAFD2vd.png
+[Robot.java Package Explorer]: https://i.imgur.com/y0FP6if.png
+[PS/DriveTrain.java]: https://github.com/Team5818/PS2017KB-Red/blob/master/src/org/usfirst/frc/team5818/robot/DriveTrain.java
+[PS/DriveSide.java]: https://github.com/Team5818/PS2017KB-Red/blob/master/src/org/usfirst/frc/team5818/robot/DriveSide.java
+[ButtonDrive]: 
