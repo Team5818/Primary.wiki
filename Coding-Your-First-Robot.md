@@ -227,7 +227,7 @@ and try to add them. Ask questions and find the meaning of anything you
 don't understand. These are some qualities that make for excellent
 programmers.
 
-The full code for this small project is available at [ButtonDrive].
+The full code for this small project is available at [Tutorial-CodingYourFirstRobot].
 
 [PS2017KB-Red]: https://github.com/Team5818/PS2017KB-Red
 [New Java Class]: https://i.imgur.com/tNZ1Fvm.png
@@ -235,4 +235,4 @@ The full code for this small project is available at [ButtonDrive].
 [Robot.java Package Explorer]: https://i.imgur.com/y0FP6if.png
 [PS/DriveTrain.java]: https://github.com/Team5818/PS2017KB-Red/blob/master/src/org/usfirst/frc/team5818/robot/DriveTrain.java
 [PS/DriveSide.java]: https://github.com/Team5818/PS2017KB-Red/blob/master/src/org/usfirst/frc/team5818/robot/DriveSide.java
-[ButtonDrive]: https://github.com/Team5818/ButtonDrive
+[Tutorial-CodingYourFirstRobot]: https://github.com/Team5818/Tutorial-CodingYourFirstRobot
