@@ -6,6 +6,7 @@
   - [[Getting the FRC Eclipse Plugin]]
   - [[Getting the JDK]]
   - [[Coding Your First Robot]]
+  - [[Basic Drive Systems]]
 - Robot Documentation
   - _Rogue Cephalopod_ (2017)
     - [[2017: Tuning The Arm]]

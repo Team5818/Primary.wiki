@@ -33,7 +33,7 @@ on the `src` folder on the left pane, then click the `New Java Class` button:
 ![New Java Class]
 
  and enter in the `Package`, `Name`, and `Superclass` shown here:
- 
+
 ![Create Robot Eclipse]
 
 Don't worry about the other fields.
@@ -97,7 +97,7 @@ without the encoder class. Try something like this:
 
     private WPI_TalonSRX motor1;
     private WPI_TalonSRX motor2;
-    
+
     public DriveSide(boolean isLeft) {
         if(isLeft) {
             motor1 = new WPI_TalonSRX(1);
@@ -106,10 +106,10 @@ without the encoder class. Try something like this:
             motor1 = new WPI_TalonSRX(3);
             motor2 = new WPI_TalonSRX(4);
             motor1.setInverted(true);
-            motor2.setInverted(true); 
+            motor2.setInverted(true);
         }
-    } 
-    
+    }
+
     public void setPower(double pow) {
         motor1.set(pow);
         motor2.set(pow);
@@ -172,7 +172,7 @@ code inside `robotInit()`'s curly braces:
 ```
 
 The `Joystick` class makes the buttons and axes of a physical joystick
-available to our robot. We put a `0` because we want to use the physical 
+available to our robot. We put a `0` because we want to use the physical
 joystick available on the Driver Station computer's USB port `0`.
 
 Now that we have everything set up, we can write the code to drive our
@@ -228,6 +228,8 @@ don't understand. These are some qualities that make for excellent
 programmers.
 
 The full code for this small project is available at [Tutorial-CodingYourFirstRobot].
+
+[Previous Tutorial](#No%20Previous%20Tutorial) | [[Next Tutorial|Basic Drive Systems]]
 
 [PS2017KB-Red]: https://github.com/Team5818/PS2017KB-Red
 [New Java Class]: https://i.imgur.com/tNZ1Fvm.png
