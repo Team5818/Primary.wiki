@@ -25,9 +25,9 @@
      borderopacity="1.0"
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
-     inkscape:zoom="3.959798"
-     inkscape:cx="156.16474"
-     inkscape:cy="97.663407"
+     inkscape:zoom="2.8"
+     inkscape:cx="102.79032"
+     inkscape:cy="86.965206"
      inkscape:document-units="px"
      inkscape:current-layer="layer1"
      showgrid="true"
@@ -72,7 +72,7 @@
         <dc:format>image/svg+xml</dc:format>
         <dc:type
            rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
-        <dc:title></dc:title>
+        <dc:title />
       </cc:Work>
     </rdf:RDF>
   </metadata>
@@ -88,40 +88,40 @@
        height="39.6875"
        x="9.260417"
        y="250.69791" />
-    <flowRoot
+    <text
        xml:space="preserve"
-       id="flowRoot4545"
-       style="fill:black;fill-opacity:1;stroke:none;font-family:sans-serif;font-style:normal;font-weight:normal;font-size:40px;line-height:1.25;letter-spacing:0px;word-spacing:0px"><flowRegion
-         id="flowRegion4547"><rect
-           id="rect4549"
-           width="135"
-           height="65"
-           x="120"
-           y="80" /></flowRegion><flowPara
-         id="flowPara4551"></flowPara></flowRoot>    <flowRoot
-       xml:space="preserve"
-       id="flowRoot4553"
-       style="fill:black;fill-opacity:1;stroke:none;font-family:sans-serif;font-style:normal;font-weight:normal;font-size:40px;line-height:1.25;letter-spacing:0px;word-spacing:0px"><flowRegion
-         id="flowRegion4555"><rect
-           id="rect4557"
-           width="250"
-           height="150"
-           x="35"
-           y="24.999998" /></flowRegion><flowPara
-         id="flowPara4559"></flowPara></flowRoot>    <flowRoot
-       xml:space="preserve"
-       id="flowRoot4561"
-       style="font-style:normal;font-weight:normal;font-size:18.66666603px;line-height:1.25;font-family:sans-serif;text-align:center;letter-spacing:0px;word-spacing:0px;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none"
-       transform="matrix(0.26458333,0,0,0.26458333,-0.1205771,252.5791)"><flowRegion
-         id="flowRegion4563"
-         style="font-size:18.66666603px;text-align:center;text-anchor:middle"><rect
-           id="rect4565"
-           width="230"
-           height="130"
-           x="45"
-           y="35"
-           style="font-size:18.66666603px;text-align:center;text-anchor:middle" /></flowRegion><flowPara
-         id="flowPara4567">DriveForward</flowPara><flowPara
-         id="flowPara4569">Speed: 0.5</flowPara><flowPara
-         id="flowPara4571">Duration: 0.5 Seconds</flowPara></flowRoot>  </g>
+       style="font-style:normal;font-weight:normal;font-size:4.93888855px;line-height:1.25;font-family:sans-serif;text-align:center;letter-spacing:0px;word-spacing:0px;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       x="-28.47991"
+       y="266.20929"
+       id="text1408"><tspan
+         sodipodi:role="line"
+         x="25.6887"
+         y="266.20929"
+         id="tspan1396"
+         style="text-align:start;text-anchor:start;stroke-width:0.26458332"><tspan
+           x="25.6887"
+           y="266.20929"
+           id="tspan1392"
+           style="text-align:start;text-anchor:start;stroke-width:0.26458332"
+           dx="0 0 0 0 0 0 0 0 0 0 0 0 0">DriveForward</tspan></tspan><tspan
+         sodipodi:role="line"
+         x="28.9202"
+         y="272.38287"
+         id="tspan1402"
+         style="text-align:start;text-anchor:start;stroke-width:0.26458332"><tspan
+           x="28.9202"
+           y="272.38287"
+           id="tspan1398"
+           style="text-align:start;text-anchor:start;stroke-width:0.26458332"
+           dx="0 0 0 0 0 0 0 0 0 0 0">Speed: 0.5</tspan></tspan><tspan
+         sodipodi:role="line"
+         x="14.764303"
+         y="278.55649"
+         id="tspan1406"
+         style="text-align:start;text-anchor:start;stroke-width:0.26458332"><tspan
+           x="14.764303"
+           y="278.55649"
+           id="tspan1404"
+           style="text-align:start;text-anchor:start;stroke-width:0.26458332">Duration: 0.5 Seconds</tspan></tspan></text>
+  </g>
 </svg>
