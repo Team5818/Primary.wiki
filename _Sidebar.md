@@ -7,6 +7,8 @@
   - [[Getting the JDK]]
   - [[Coding Your First Robot]]
   - [[Basic Drive Systems]]
+  - Command Guide
+    - [Commands I](https://team5818.github.io/Primary/tutorials/Commands-I.html)
 - Robot Documentation
   - _Rogue Cephalopod_ (2017)
     - [[2017: Tuning The Arm]]
