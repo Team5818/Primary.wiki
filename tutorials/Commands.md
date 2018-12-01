@@ -41,7 +41,11 @@ We'll start with a simple driving
 command, `DriveForward`. This command simply sets the power to
 whatever we want, for as much time as we specify:
 
+<p align="center">
+
 ![DriveForward](tutorials/img/DriveForward.png)
+
+</p>
 
 This `DriveForward` isn't quite complete though. In order to
 move, the command will call `setPower` on our `DriveTrain`
