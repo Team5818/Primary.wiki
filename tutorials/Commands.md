@@ -55,4 +55,4 @@ To prevent this from happening, the `Command` class has the
 this method, we will prevent any other command from running
 at the same time. We will represent that like this:
 
-![DriveForwardWithDeps](tutorials/img/DriveForwardWithDependencies.png)
+[[img/DriveForwardWithDependencies.png|align=center]]=
