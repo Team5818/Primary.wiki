@@ -40,4 +40,5 @@ any `CommandGroup`, and blue for the dependencies / subsystems.)
 We'll start with a simple driving
 command, `DriveForward`. This command simply sets the power to
 whatever we want, for as much time as we specify:
+
 ![DriveForward](tutorials/img/DriveForward.svg)
