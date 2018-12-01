@@ -41,4 +41,18 @@ We'll start with a simple driving
 command, `DriveForward`. This command simply sets the power to
 whatever we want, for as much time as we specify:
 
-![DriveForward](tutorials/img/DriveForward.svg)
+![DriveForward](tutorials/img/DriveForward.png)
+
+This `DriveForward` isn't quite complete though. In order to
+move, the command will call `setPower` on our `DriveTrain`
+class. However, if we were to run another command that _also_
+used `DriveTrain`, it would be crazy! The wheels would flip
+between two different powers multiple times per second, and
+if it were a different mechanism it could cause severe damage.
+
+To prevent this from happening, the `Command` class has the
+`requires(Subsystem)` method. If we pass the `DriveTrain` to
+this method, we will prevent any other command from running
+at the same time. We will represent that like this:
+
+![DriveForwardWithDeps](tutorials/img/DriveForwardWithDependencies.png)
