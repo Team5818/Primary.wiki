@@ -8,7 +8,8 @@
   - [[Coding Your First Robot]]
   - [[Basic Drive Systems]]
   - Command Guide
-    - [Commands I](https://team5818.github.io/Primary/tutorials/Commands-I.html)
+    - [Commands I](https://team5818.github.io/Primary/tutorials/Commands-I)
+    - [Commands II](https://team5818.github.io/Primary/tutorials/Commands-II)
 - Robot Documentation
   - _Rogue Cephalopod_ (2017)
     - [[2017: Tuning The Arm]]
