@@ -10,6 +10,8 @@
   - Command Guide
     - [Commands I](https://team5818.github.io/Primary/tutorials/Commands-I)
     - [Commands II](https://team5818.github.io/Primary/tutorials/Commands-II)
+  - Command **Line** Guide
+    - [Command Line I](https://team5818.github.io/Primary/tutorials/Command-Line-I)
 - [Git Book](https://git-scm.com/book/en/v2) (External Resource)
 - Robot Documentation
   - _Rogue Cephalopod_ (2017)
