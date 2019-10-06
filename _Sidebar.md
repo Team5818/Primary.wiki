@@ -1,9 +1,9 @@
+<!-- - [[Getting the FRC Eclipse Plugin]] -->
 - Quick References
   - [[Glossary]]
   - [[Git Flow]]
 - Tutorials
-  - [[Getting Eclipse]]
-  - [[Getting the FRC Eclipse Plugin]]
+  - [[Getting IntelliJ]]
   - [[Getting the JDK]]
   - [[Coding Your First Robot]]
   - [[Basic Drive Systems]]
