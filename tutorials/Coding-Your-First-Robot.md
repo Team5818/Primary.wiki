@@ -1,9 +1,9 @@
 Coding Your First Robot
 =======================
 
->This tutorial assumes you've already installed and setup the [FRCGrantle-example](https://github.com/Team5818/FRCGrantle-example) project.
+>This tutorial assumes you've already installed and setup the [GradleRIO-Redux-example](https://github.com/Team5818/GradleRIO-Redux-example) project.
 
-Creating a robot using FRCGrantle is fairly easy. Try to write as much of the
+Creating a robot using GradleRIO-Redux is fairly easy. Try to write as much of the
 code as you can on your own, rather than copy and paste, even if you're just
 retyping it.
 
@@ -27,8 +27,44 @@ Slack!
 
 The `Robot` class is the entry point for everything that will be done.
 It must be placed in a specific location to be created & called by WPIlib,
-`src/org/rivierarobotics/robot/Robot.java`. To create this in Eclipse, click
-on the `src` folder on the left pane, then click the `New Java Class` button:
+`src/main/java/org/rivierarobotics/robot/Robot.java`. 
+
+The first step to making a robot class is to make sure your GradleRIO-Redux project is imported into IntelliJ as a new project. To do this, click the open button on the welcome page and select the folder enclosing your GradleRIO-Redux example:
+
+![Open Project]
+
+Once opened, you will notice the `Project Tools Window` on the left-hand side of your screen. This will show you all the files associated with your project. While there are a lot of them, we will be focusing on the `src` directory, as that is where all robot code will be stored (as `.java` files).
+
+![Project Tool Window]
+
+The `src` directory is already laid out for you in the example project. The directory `src/main/java` is the `source root`, meaning that every Java package and class is enclosed in it. Note that a package called `org.rivierarobotics.robot` is actually in the directory `src/main/java/org/rivierarobotics/robot/`, but IntelliJ helpfully squashes down the `pacakge tree` for you. 
+
+If you expand the packages all the way down, you'll notice that the `Robot` Java file has already been created for you. However, it's still very important to understand how to create new class files, and thankfully doing so is very easy in IntelliJ. Simply select anywhere inside your `source root` and right-click. Mouse over `New` and then click `Java Class`. 
+
+![New Java Class IntelliJ]
+
+Name it whatever you need (if you were making the robot class, you'd call it `Robot`) in the following dialog box and press enter.
+
+If you need to put it in a package, create a package first by clicking on `Package` instead of `Java Class`. This needs to be in a dotted form, where each dot represents a `/` in a file structure. 
+>For example: `org.rivierarobotics.robot` turns into `org/rivierarobotics/robot/`
+
+Congratulations! You've created the first class required to run a WPIlib robot.
+
+The file should have text very similar to this inside (if it doesn't, check
+that you did all the steps correctly):
+
+```java
+package org.rivierarobotics.robot;
+
+import edu.wpi.first.wpilibj.TimedRobot;
+
+
+public class Robot extends TimedRobot {
+
+}
+```
+
+<!-- To create this in Eclipse, click on the `src` folder on the left pane, then click the `New Java Class` button:
 
 ![New Java Class]
 
@@ -41,23 +77,8 @@ Don't worry about the other fields.
 After this, you should have a new file called `Robot.java` in your
 `Package Explorer`:
 
-![Robot.java Package Explorer]
+![Robot.java Package Explorer] -->
 
-Congratulations! You've created the first class required to run a WPIlib robot.
-
-The file should have text very similar to this inside (if it doesn't, check
-that you did all the steps correctly):
-
-```java
-package org.rivierarobotics.robot;
-
-import edu.wpi.first.wpilibj.IterativeRobot;
-
-
-public class Robot extends IterativeRobot {
-
-}
-```
 
 ## Creating the DriveTrain and DriveSide Classes
 
@@ -117,6 +138,10 @@ without the encoder class. Try something like this:
 
 // ... }
 ```
+>Note: Brushless motors using Spark MAX motor controllers should use 
+>`CANSparkMax` instead of `WPI_TalonSRX`, which is only for Talon
+>controlled brushed motors. Most method calls are the same, including all
+>those made in this tutorial.
 
 >Note: In 2018/2019 `CANTalon` has been changed to `WPI_TalonSRX`. This is
 >why the code here uses it, while the preseason code does not.
@@ -156,7 +181,7 @@ wrote above:
 ```
 
 The `@Override` indicates that we intend to override something from
-`IterativeRobot`, our superclass. This makes it so we can run code when the
+`TimedRobot`, our superclass. This makes it so we can run code when the
 robot starts.
 
 We want to create our joystick and drive train here, so we put the following
@@ -180,7 +205,7 @@ robot.
 
 ## Detecting Joystick Input & Moving the Robot
 
-We need to override another method from `IterativeRobot`: `teleopPeriodic()`.
+We need to override another method from `TimedRobot`: `teleopPeriodic()`.
 This method is called repeatedly while the robot is in "teleop" mode. Again,
 we override methods like so:
 
@@ -232,6 +257,9 @@ The full code for this small project is available at [Tutorial-CodingYourFirstRo
 [Previous Tutorial](#No%20Previous%20Tutorial) | [[Next Tutorial|Basic Drive Systems]]
 
 [PS2017KB-Red]: https://github.com/Team5818/PS2017KB-Red
+[Open Project]: https://imgur.com/Tsi2Ygf.png
+[Project Tool Window]: https://imgur.com/NDWoAWs.png
+[New Java Class IntelliJ]: https://i.imgur.com/NnR35v4.png
 [New Java Class]: https://i.imgur.com/tNZ1Fvm.png
 [Create Robot Eclipse]: https://i.imgur.com/mAFD2vd.png
 [Robot.java Package Explorer]: https://i.imgur.com/y0FP6if.png
