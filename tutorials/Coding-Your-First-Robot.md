@@ -37,9 +37,9 @@ Once opened, you will notice the `Project Tools Window` on the left-hand side of
 
 ![Project Tool Window]
 
-The `src` directory is already laid out for you in the example project. The directory `src/main/java` is the `source root`, meaning that every Java package and class is enclosed in it. Note that a package called `org.rivierarobotics.robot` is actually in the directory `src/main/java/org/rivierarobotics/robot/`, but IntelliJ helpfully squashes down the `pacakge tree` for you. 
+The `src` directory is already laid out for you in the example project. The directory `src/main/java` is the "source root", meaning that every Java package and class is enclosed in it. Note that a package called `org.rivierarobotics.robot` is actually in the directory `src/main/java/org/rivierarobotics/robot/`, but IntelliJ helpfully squashes down the directory tree for you. 
 
-If you expand the packages all the way down, you'll notice that the `Robot` Java file has already been created for you. However, it's still very important to understand how to create new class files, and thankfully doing so is very easy in IntelliJ. Simply select anywhere inside your `source root` and right-click. Mouse over `New` and then click `Java Class`. 
+If you expand the packages all the way down, you'll notice that the `Robot` Java file has already been created for you. However, it's still very important to understand how to create new class files, and thankfully doing so is very easy in IntelliJ. Simply select anywhere inside your "source root" and right-click. Mouse over `New` and then click `Java Class`. 
 
 ![New Java Class IntelliJ]
 
@@ -48,7 +48,7 @@ Name it whatever you need (if you were making the robot class, you'd call it `Ro
 If you need to put it in a package, create a package first by clicking on `Package` instead of `Java Class`. This needs to be in a dotted form, where each dot represents a `/` in a file structure. 
 >For example: `org.rivierarobotics.robot` turns into `org/rivierarobotics/robot/`
 
-Congratulations! You've created the first class required to run a WPIlib robot.
+Congratulations! You've created the first class required to run a WPILib robot.
 
 The file should have text very similar to this inside (if it doesn't, check
 that you did all the steps correctly):
