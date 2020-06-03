@@ -3,17 +3,18 @@ Coding Your First Robot
 
 >This tutorial assumes you've already installed and setup the [GradleRIO-Redux-example](https://github.com/Team5818/GradleRIO-Redux-example) project.
 
-Creating a robot using GradleRIO-Redux is fairly easy. Try to write as much of the
-code as you can on your own, rather than copy and paste, even if you're just
+Creating a robot using [GradleRIO-Redux](https://github.com/Team5818/GradleRIO-Redux) is fairly easy. Try to write as much of the code as you can on your own, rather than copy and paste, even if you're just
 retyping it.
 
-You should also take a look at the robot code from last year's preseason,
+You should also take a look at the robot code from 2017's preseason,
 available here: [PS2017KB-Red]. The layout of the
 code is very similar.
 
 Our end goal is to create a robot that moves forward when a button is pressed
 on a joystick. This is a pretty simple task, but it will cover most of the
 basic concepts we use.
+
+> Note: Interfacing with a robot requires the use of WPILib. This is included in `GradleRIO-Redux` by default, so there's no need to install it, but many of the concepts here are from WPILib. WPILib for 2020+ is very different than earlier versions, so some available information may be outdated. If you need more help on the 2020+ system, the WPILib documentation is available [here](https://docs.wpilib.org/en/latest/index.html).
 
 In the code samples below, do **_not_** copy any line starting with `//`.
 These are called "comments", and do not affect the code itself. They are
@@ -101,26 +102,27 @@ These two classes will hide the fact that we have 2 sets of 2 motors.
 If we were to ever change the robot to use 3 motors, or have a triangular
 base instead of a square, we want to avoid making any changes elsewhere.
 The only changes that would be made are to these classes, and `Robot`
-would remain the same.
+would remain the same. 
 
 To actually implement these classes, take a look at how the [preseason
 code][PS/DriveTrain.java] does it. There is a `left` and `right` `DriveSide`
 in the `DriveTrain` class. The constructor (`public DriveTrain() { ... }`)
 creates the two `DriveSide`s. `setPower() { ... }` simply passes each power
 to the left and right sides. Don't worry about writing `getPositionInches`
-or `setArcade`, we only need `setPower` for now.
+or `setArcade`, we only need `setPower` for now. `DriveTrain` should have a way to access the two `DriveSide`s separately, such as in two instance variables (fields).
 
 `DriveSide` can be done like the [preseason code][PS/DriveSide.java] but
 without the encoder class. Try something like this:
 
 ```java
-// DriveSide { ...
+package org.rivierarobotics.robot;
 
-    private WPI_TalonSRX motor1;
-    private WPI_TalonSRX motor2;
+public class DriveSide {
+    private final WPI_TalonSRX motor1;
+    private final WPI_TalonSRX motor2;
 
-    public DriveSide(boolean isLeft) {
-        if(isLeft) {
+    public DriveSide(boolean invert) {
+        if (invert) {
             motor1 = new WPI_TalonSRX(1);
             motor2 = new WPI_TalonSRX(2);
         } else {
@@ -135,16 +137,20 @@ without the encoder class. Try something like this:
         motor1.set(pow);
         motor2.set(pow);
     }
-
-// ... }
+}
 ```
 >Note: Brushless motors using Spark MAX motor controllers should use 
 >`CANSparkMax` instead of `WPI_TalonSRX`, which is only for Talon
->controlled brushed motors. Most method calls are the same, including all
+>controlled brushed motors. Likewise, Falcon 500 motors should use the `WPI_TalonFX`.
+>Most method calls are the same, including all
 >those made in this tutorial.
 
->Note: In 2018/2019 `CANTalon` has been changed to `WPI_TalonSRX`. This is
+>Note: In 2018+ versions of WPILib, `CANTalon` has been changed to `WPI_TalonSRX`. This is
 >why the code here uses it, while the preseason code does not.
+
+This works because we typically have two sides of the robot, left and right. As such, we need to tell the robot that there are a number of motors on each side (the constructors for `WPI_TalonSRX`) and provide a way to activate those motors (the method `setPower(double pow)`). The two sides are identical, so instead of creating a `DriveSideLeft` and `DriveSideRight` we can simply create two instances of the same `DriveSide` in `DriveTrain`. 
+
+The only difference between the two is that one side must be inverted from the other. A motor goes a specific direction when provided with power, and if the motor is physically flipped, it will rotate in the opposite direction when provided with the same power. As such, we use the `setInverted(boolean invert)` method on each `WPI_TalonSRX` motor controller to tell the motor to rotate the opposite direction given the same power input (via `setPower(double pow)`) and as such create movement overall in the correct direction. Inversion state is robot-dependent, so just pick one side to invert and test it.
 
 Make sure you have no red underlines in your code, which indicates that
 you wrote something incorrectly and must fix it. If you don't know what
@@ -159,8 +165,8 @@ in `Robot` to actually move the robot. We will add two **fields** to
 ```java
 // Robot { ...
 
-private DriveTrain driveTrain;
-private Joystick joystick;
+private final DriveTrain driveTrain;
+private final Joystick joystick;
 
 // ... }
 ```
@@ -251,6 +257,8 @@ around. Come up with your own ideas for what you want the robot to do,
 and try to add them. Ask questions and find the meaning of anything you
 don't understand. These are some qualities that make for excellent
 programmers.
+
+If you'd like a working sample of this "basic" robot, an additional repository is available [here](https://github.com/Team5818/CheeseWrangler-2020/tree/67402a97255613f6355b1fc5fff7a7a9088df6c7). Please note there are some more advanced concepts included there, but the structure should remain the same. There are some integrated javadocs as well.
 
 The full code for this small project is available at [Tutorial-CodingYourFirstRobot].
 
