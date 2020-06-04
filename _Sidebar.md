@@ -3,15 +3,23 @@
   - [[Glossary]]
   - [[Git Flow]]
 - Tutorials
-  - [[Getting IntelliJ]]
   - [[Getting the JDK]]
+  - [[Getting IntelliJ]]
   - [[Coding Your First Robot]]
   - [[Basic Drive Systems]]
   - Command Guide
     - [Commands I](https://team5818.github.io/Primary/tutorials/Commands-I)
     - [Commands II](https://team5818.github.io/Primary/tutorials/Commands-II)
+  - [[Dependency Injection]]
+  - [[Formatting Guide]]
   - Command **Line** Guide
     - [Command Line I](https://team5818.github.io/Primary/tutorials/Command-Line-I)
+- WPILib Documentation
+  - [Command-Based Programming](https://docs.wpilib.org/en/stable/docs/software/commandbased/index.html)
+  - [Sensors](https://docs.wpilib.org/en/stable/docs/hardware/sensors/index.html)
+  - [Git VCS](https://docs.wpilib.org/en/stable/docs/software/basic-programming/git-getting-started.html)
+  - [RoboRIO Imaging](https://docs.wpilib.org/en/stable/docs/getting-started/getting-started-frc-control-system/imaging-your-roborio.html)
+  - [Radio Programming](https://docs.wpilib.org/en/stable/docs/getting-started/getting-started-frc-control-system/radio-programming.html)
 - [Git Book](https://git-scm.com/book/en/v2) (External Resource)
 - Robot Documentation
   - _Rogue Cephalopod_ (2017)
