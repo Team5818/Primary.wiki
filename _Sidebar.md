@@ -1,19 +1,20 @@
 <!-- - [[Getting the FRC Eclipse Plugin]] -->
-- Quick References
-  - [[Glossary]]
-  - [[Git Flow]]
 - Tutorials
   - [[Getting the JDK]]
   - [[Getting IntelliJ]]
+  - [[Learn Java]]
   - [[Coding Your First Robot]]
   - [[Basic Drive Systems]]
-  - Command Guide
+  - Command-Based Programming
     - [Commands I](https://team5818.github.io/Primary/tutorials/Commands-I)
     - [Commands II](https://team5818.github.io/Primary/tutorials/Commands-II)
   - [[Dependency Injection]]
   - [[Formatting Guide]]
   - Command **Line** Guide
     - [Command Line I](https://team5818.github.io/Primary/tutorials/Command-Line-I)
+- Quick References
+  - [[Glossary]]
+  - [[Git Flow]]
 - WPILib Documentation
   - [Command-Based Programming](https://docs.wpilib.org/en/stable/docs/software/commandbased/index.html)
   - [Sensors](https://docs.wpilib.org/en/stable/docs/hardware/sensors/index.html)
