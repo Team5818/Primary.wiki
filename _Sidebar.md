@@ -8,6 +8,7 @@
   - Command-Based Programming
     - [Commands I](https://team5818.github.io/Primary/tutorials/Commands-I)
     - [Commands II](https://team5818.github.io/Primary/tutorials/Commands-II)
+  - [[5818-lib]]
   - [[Dependency Injection]]
   - [[Formatting Guide]]
   - Command **Line** Guide
